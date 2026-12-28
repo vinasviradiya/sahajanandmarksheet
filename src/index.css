@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-slate-900;
+  }
+}
+
+@layer utilities {
+  .card-surface {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-academy-navy px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-academy-green px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-academy-emerald focus:outline-none focus:ring-2 focus:ring-academy-green focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2 disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/20;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  html,
+  body {
+    width: 210mm;
+    height: auto;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .print-container,
+  .print-container * {
+    visibility: visible !important;
+  }
+  .print-container {
+    position: absolute;
+    inset: 0;
+    width: 190mm;
+    margin: 0 auto !important;
+    break-after: avoid !important;
+    break-inside: avoid !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-container {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
